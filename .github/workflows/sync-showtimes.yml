@@ -19,6 +19,9 @@ on:
       - ".github/workflows/sync-showtimes.yml"
       - "scripts/sync-showtimes.cjs"
       - "scripts/audit-catalog.cjs"
+      - "scripts/test-pages.cjs"
+      - "app-core.js"
+      - "movie-pages.js"
       - "theater-directory.js"
 
 permissions:

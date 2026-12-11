@@ -183,6 +183,12 @@ async function test() {
       ['沙丘：第二部（重映版）', '沙丘：第二部', '重映版'], ['同級生：十週年重映', '同級生', '十週年重映'],
       ['進擊的鼓手 4K重映', '進擊的鼓手', '4K重映'], ['貓貓影片節CVF 2026', 'CVF2026貓貓影片節', ''],
       ['【樂齡族電影院】墜惡真相', '墜惡真相', '樂齡族電影院'],
+      ['【長短腳電影院：蘿拉的魔法鋼琴 】蘿拉的魔法鋼琴', '蘿拉的魔法鋼琴', '長短腳電影院：蘿拉的魔法鋼琴'],
+      ['【長短腳電影院：好奇寶貝方城市－法國新影像學院兒童動畫短片精選】蹦蛋出任務',
+        '蹦蛋出任務', '長短腳電影院：好奇寶貝方城市－法國新影像學院兒童動畫短片精選'],
+      ['【長短腳電影院：蹦蹦奇遇森友會】小水獺扮家家', '小水獺扮家家', '長短腳電影院：蹦蹦奇遇森友會'],
+      ['【長短腳電影院：嘰嘰王子：宇宙無敵】冒牌英雄', '冒牌英雄', '長短腳電影院：嘰嘰王子：宇宙無敵'],
+      ['【長短腳電影院：只有節目名】', '【長短腳電影院：只有節目名】', ''],
       ['海洋奇緣(真人版)', '海洋奇緣(真人版)', ''], ['名偵探柯南 第30號殺人事件', '名偵探柯南 第30號殺人事件', ''],
     ]) {
       const got = ct(raw);
@@ -195,7 +201,8 @@ async function test() {
     assert.notEqual(norm('ULTRA 4DX'), norm('4DX'), 'ULTRA 4DX stays separate');
     const tileTitles = [...films].map(f => f.querySelector('.film-tile-title').textContent.trim());
     assert.equal(new Set(tileTitles).size, tileTitles.length, 'each film is listed once');
-    assert.ok(!tileTitles.some(t => /[.。．]$|^[（(【]/.test(t)), 'no stray punctuation or event prefixes in film titles');
+    assert.deepEqual(tileTitles.filter(t => /[.。．]$|^[（(【]/.test(t)), [],
+      'no stray punctuation or event prefixes in film titles');
     const yonghe=movies.window.MOVIE_CHECKER_ADDITIONAL_THEATERS.find(c=>c.id==='centuryasia-yonghe');
     assert.ok(yonghe,'Yonghe theater is in directory');
     const ticket=movies.window.movieBookingFor({cinemaId:yonghe.id,isDemo:false},yonghe);
