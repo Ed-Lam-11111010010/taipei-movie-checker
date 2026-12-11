@@ -44,9 +44,11 @@
       // Fuzhong's children's programme includes a theme between the colon
       // and closing bracket. Keep that full label on the session, not the film.
       const kidsProgram = /^【(長短腳電影院[：:]\s*[^【】\s][^【】]*)】\s*(?=\S)/.exec(title);
-      const lead = kidsProgram || /^[(（【\[]([^)）】\]]{1,12}(?:場|電影院|影展))[)）】\]]\s*/.exec(title);
+      // Infinity Vision is a certified presentation, not part of the title.
+      const presentation = /^(?:（(INFINITY VISION)）|\((INFINITY VISION)\)|【(INFINITY VISION)】)\s*(?=\S)/i.exec(title);
+      const lead = kidsProgram || presentation || /^[(（【\[]([^)）】\]]{1,12}(?:場|電影院|影展))[)）】\]]\s*/.exec(title);
       if (lead && lead[0].length < title.length) {
-        tags.push(lead[1].trim());
+        tags.push(presentation ? 'INFINITY VISION' : lead[1].trim());
         title = title.slice(lead[0].length).trim();
       }
       const tail = /\s*(?:[(（]((?:\d+K)?重映版?|數位修復版?|\d*週年重映)[)）]|[:：]\s*((?:\d+K)?重映版?|[一二三四五六七八九十\d]+週年重映)|\s((?:\d+K)?重映版?|數位修復版?))$/.exec(title);
