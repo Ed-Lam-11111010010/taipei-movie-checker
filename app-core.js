@@ -41,8 +41,14 @@
     function canonicalTitle(raw) {
       let title = String(raw).replace(/[\s\u3000]+/g, ' ').trim().replace(/[.。．]+$/g, '').trim();
       const tags = [];
-      const lead = /^[(（【\[]([^)）】\]]{1,12}(?:場|電影院|影展))[)）】\]]\s*/.exec(title);
-      if (lead) { tags.push(lead[1]); title = title.slice(lead[0].length).trim(); }
+      // Fuzhong's children's programme includes a theme between the colon
+      // and closing bracket. Keep that full label on the session, not the film.
+      const kidsProgram = /^【(長短腳電影院[：:]\s*[^【】\s][^【】]*)】\s*(?=\S)/.exec(title);
+      const lead = kidsProgram || /^[(（【\[]([^)）】\]]{1,12}(?:場|電影院|影展))[)）】\]]\s*/.exec(title);
+      if (lead && lead[0].length < title.length) {
+        tags.push(lead[1].trim());
+        title = title.slice(lead[0].length).trim();
+      }
       const tail = /\s*(?:[(（]((?:\d+K)?重映版?|數位修復版?|\d*週年重映)[)）]|[:：]\s*((?:\d+K)?重映版?|[一二三四五六七八九十\d]+週年重映)|\s((?:\d+K)?重映版?|數位修復版?))$/.exec(title);
       if (tail && title.length > tail[0].length) { tags.push(tail[1] || tail[2] || tail[3]); title = title.slice(0, tail.index).trim(); }
       title = TITLE_ALIASES[title] || title;
